@@ -13,7 +13,7 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-14"
 keywords:
   - total coloring
@@ -35,6 +35,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   date-released: "2026-12-14"
-  version: "1.0.0"
+  version: "1.1.0"
   filename: main.pdf
   notes: Preprint

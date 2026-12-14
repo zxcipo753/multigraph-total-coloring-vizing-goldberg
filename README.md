@@ -1,6 +1,6 @@
 # Total coloring of multigraphs at large degree and the constant-gap problem
 
-**Peiwei Wu and Qian Peng** · December 14, 2026 · 1.0.0  
+**Peiwei Wu and Qian Peng** · December 14, 2026 · 1.1.0  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Citation metadata](CITATION.cff)

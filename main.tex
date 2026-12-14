@@ -145,8 +145,9 @@ in which case the edges force equality and $T(G)=\Delta+3$.
 
 \subsection*{Previous results and scope}
 Goldberg proposed that $\chi'\ge\Delta+3$ should imply $\chi''=\chi'$
-(see~\cite{CCJ,CH}). Cao, Chen and Jing~\cite{CCJ} proved equality
-when $\chi'\ge\max\{\Delta+2,|V(G)|+1\}$. Chen and Hao~\cite{CH}
+(see~\cite{CCJ,CH}). Assuming the now-proved Goldberg--Seymour
+theorem~\cite[Theorem~1.1]{CJZ}, Cao, Chen and Jing~\cite{CCJ} deduced
+equality when $\chi'\ge\max\{\Delta+2,|V(G)|+1\}$. Chen and Hao~\cite{CH}
 obtained equality for sufficiently large $\Delta$ and
 $\chi'\ge\Delta+10\Delta^{35/36}$, and asked whether the gap
 could be replaced by an absolute constant
@@ -894,7 +895,7 @@ previously untouched edge \(xT_i x\) with unoccupied head. Missing-color pins al
 incident old colors.
 \item For each used bin of size \(m\) every unpinned site has at least \((H-1.42p)m\) listed
 entries in it. For each head the number of listed entries in the bin aiming there is at most
-\((H-1.48p)m\). For each \(J\)-neighborhood and each used color, at most Cq sites in that
+\((H-1.48p)m\). For each \(J\)-neighborhood and each used color, at most \(Cq\) sites in that
 neighborhood list the color.
 \item The two kinds of pins each satisfy the cut quotas of \eqref{eq:5.2}. The sends change at
 most \(u^{10}q/4\) incidences at each group \(A\) and at most \(\lceil\log^2q\rceil\) at each
@@ -1935,7 +1936,7 @@ Lemma~\ref{lem:followers}.\qed
 A leader at unit \(i\) can take any old color \(j\) absent from its neighbors in \(R\) provided
 we recolor the edge of name \(j\) at \(i\) if there is one. Its \textbf{head} is the unit at the
 other end of this edge. If there is no edge the option has no head. Each leader-name option has
-at most one head, and at most Kq options point to any one head. These assertions are all that
+at most one head, and at most \(Kq\) options point to any one head. These assertions are all that
 will be used about the assignment of heads. Many options from one leader may point to the same
 head.
 
@@ -2033,7 +2034,7 @@ neighbor assignments, at most \eqref{eq:6.1} to saturated quotas by the piece bo
 \[
                          (2eK/(m_0 L_3))^{L_3}<1/4
 \]
-to a saturated head if \(L_3\) is sufficiently large. This last bound uses all Kq possible
+to a saturated head if \(L_3\) is sufficiently large. This last bound uses all \(Kq\) possible
 incoming options. Deletion preserves these three restrictions, so the induction is valid. This
 finishes \(W\), with \eqref{eq:5.2} and at most \(L_1+L_2+L_3\) arrivals per head.
 
@@ -2061,7 +2062,7 @@ limit \(L_4\) per head. Its loss at a trial is at most
 \[
                          (8eK/(b L_4))^{L_4}<1/10
 \]
-for large fixed \(L_4\), from the minimum menu size \(bq/4\) and Kq possible options. All
+for large fixed \(L_4\), from the minimum menu size \(bq/4\) and \(Kq\) possible options. All
 previous losses together are \(o(1)\) as \(u\) decreases, so the count ratio in
 Section~\ref{sec:8.1} is preserved.
 
@@ -2267,7 +2268,7 @@ x\). A possible point \(w\) of the special step lying in \(Y\) could only have b
 \(Y\) after \(i\) was selected, and thus would have no \(i\)-edge. Earlier operations at other
 members of \(Y\) have avoided \(v\). Let \(f\) be the old name of the specified change at \(v\).
 It belongs to \(U\) for a boundary change and equals \(c\) for an internal change. It is free at
-\(v\). Recolor \(v a\) to \(f\). An old boundary edge at a cannot have color \(f\), since any
+\(v\). Recolor \(v a\) to \(f\). An old boundary edge at \(a\) cannot have color \(f\), since any
 such boundary color belongs to the unique edge at \(v\) in the boundary case, or the unique
 boundary edge of that name in the case \(c\in U\). In the latter case we explicitly exclude its
 endpoint in choosing \(a\). If the old internal \(f\)-edge \(a a'\) exists, require \(a'\) also
@@ -2521,16 +2522,20 @@ bipartition. All other degree, palette and order hypotheses are unchanged, with 
 with multiplicity.
 \end{lemma}
 
-\noindent\textit{Proof.}\enspace We verify the changes to each part of the argument. Every fixed
-positive fraction in the cut hypothesis is still equivalent to the specified one, since a smaller
-set of size \(s\le D/(10M)\) has boundary at least \(s(D-o(D)-M(s-1))\). In \eqref{eq:H1} count
-crossing edges with multiplicity, testing for \(\rho D\) \emph{distinct} neighbors in \(A\). The
-upper bound on \(e(A,\bar B)\) then acquires a factor \(M\), which is allowed in taking \(\rho\)
-small. When the complement in the shore has fewer than \(\sigma D\) vertices, take
-\(\sigma<1/(4M)\). Each vertex then has at least \(D/(2M)\) distinct neighbors in \(A\). These
-give the stated path counts on vertex sequences, including the interspersed matching version. For
-the double cover, a crossing original pair contributes its full multiplicity across the
-corresponding cut. The contradiction to robust nonbipartiteness still applies.
+\noindent\textit{Proof.}\enspace Let \(P(\alpha)\) mean that every cut with both sides of size
+at least \(\alpha D\) has \(\Omega(D^2)\) edges. Then \(P(1/(10M))\Rightarrow P(\alpha)\)
+for each fixed \(\alpha>0\). For \(\alpha\ge1/(10M)\) this follows by inclusion. For smaller
+\(\alpha\), counting degrees on the smaller side of size \(\alpha D\le s<D/(10M)\) gives
+at least \(s(D-o(D)-M(s-1))=\Omega(D^2)\) crossing edges.
+
+Fix \(\sigma<1/(4M)\). In \eqref{eq:H1} require \(\rho D\) \emph{distinct} neighbors in \(A\).
+Counting copies gives \(e(A,\bar B)\le M\rho Dm\), so take \(\rho\) sufficiently small.
+Each vertex has at least \((D-o(D))/M\) distinct neighbors, hence at least \(D/(2M)\) in
+\(A\) on the opposite shore if \(|\bar A|<\sigma D\). For walks with interspersed matchings,
+the first matching misses only \(o(D)\) neighbors of the specified start, leaving at least
+\(D/(2M)>\sigma D\) vertices for the expansion. This gives the same path counts on vertex
+sequences. In the double cover a crossing pair contributes its full multiplicity, giving the
+same contradiction to robust nonbipartiteness.
 
 For a tripartite instance use one site per physical graph edge, and just one for each prescribed
 vertex-color pair. A triangle specifies its physical edge. In the fractional construction the
@@ -2577,9 +2582,11 @@ main colors allowing \(M\) more colors than the maximum internal degree. The mat
 Alternating two-color components include digons and the equitable size argument still works. The
 trimming, reserve placement, and the final alternating paths use the same \(o(D)\) bounds, since
 each excluded vertex costs at most \(O(D)\) copies and all degree and matching counts now include
-copies. Removing \(o(D)\) cross edges per row does not affect the robust cut constants at the
-scale \(D/2\), by the equivalence for every fixed size fraction proved above. Apply the bipartite
-assertion.\qed
+copies. Before deletion the crossing paths give \(P(1/(10M))\) for the cross graph. The same
+implication yields \(P(1/(20M))\), since for \(D/(20M)\le s<D/(10M)\) the boundary is at
+least \(s(D/2-o(D)-M(s-1))=\Omega(D^2)\). Deleting \(o(D)\) cross edges per row costs only
+\(o(D^2)\) edges over all \(O(D)\) rows, so these cuts retain \(\Omega(D^2)\) edges.
+Apply the bipartite assertion at scale \(D/2\).\qed
 
 \begin{lemma}[Batches and transfers]\label{lem:batch}
 Lemmas~\hyperlink{app:partial}{J}, \hyperlink{app:low}{K} and~\hyperlink{app:exceptional}{L} of
@@ -2707,10 +2714,10 @@ selecting one varying name. In Lemma~\hyperlink{app:exceptional}{L} the neighbor
 ends are still measured in the simple graph of constraints, and the extra cost
 \(O_M(d^{92/100+1/20})\) is sublinear. This gives both transfers and proves the lemma.\qed
 
-One radius convention for Lemma~\ref{lem:batch} will be useful. All the radii
-\(110,100,40,30,20\) in the use of the bounds on \(U\) may be increased by the same fixed integer
-\(t\ge 0\). In Lemma~\hyperlink{app:partial}{J} increase the interval exponent \(100000\) to
-\(100000+100t\). The high-part expectation in the ball of radius \(110+t\) is at most
+In Lemma~\ref{lem:batch} one may increase the radii \(110,100,40,30,20\) in the bounds on
+\(U\) by a common integer \(t\ge0\) fixed before constructing the partial old coloring.
+In Lemma~\hyperlink{app:partial}{J} increase the interval exponent to \(100000+100t\).
+The high-part expectation in the ball of radius \(110+t\) is at most
 \(8wd^{330+3t}/w^{100000+100t}\) since the ambient degree is at most \(d^3\) and \(d\le w^{10}\)
 there. All dependency exponents remain fixed. Low-part estimates never require local event tails
 on such balls. The radii lost in restricting and changing colors in \(K\) and \(L\) are
@@ -2743,24 +2750,24 @@ contacts \(s_{xD}\) by distinct neighbors. Assume \eqref{eq:E1b}, the heavy vote
 contact other than \(d\) is necessary.
 \end{itemize}
 
-For all sufficiently small fixed \(u\), then sufficiently small fixed \(\beta>0\) and
-sufficiently large \(d\), there is an exterior assignment satisfying \eqref{eq:E0}. The reserve
-fraction \(m_0\) is specified below independently of \(\beta\), the order constant and the group
-tolerances.
+The walk and packing parameters and the reserve fraction \(m_0\) depend only on \(M,\xi,\delta\).
+For each sufficiently small fixed \(u>0\), set \(\eta=m_0u^{20}\) and choose \(M_p\) and then
+\(b_*\) as in the proof. For sufficiently small fixed \(\beta>0\) and then sufficiently large
+\(d\), there is an exterior assignment satisfying \eqref{eq:E0}.
 \end{lemma}
 
-\noindent\textit{Proof.}\enspace Set
+\noindent\textit{Proof.}\enspace Before choosing \(u\), fix
 \[
  \begin{gathered}
  P_* =10^4t^2,\quad r=\delta^2/(10^{12}P_*^2),\quad
  s=\delta r^2/(1000P_*),\quad g=s/1000,\quad A=1+P_*r,\\
- H=1-2r+(1+\delta/4)r^2,\qquad C=1-2r+(1+\delta/8)r^2 .
+ H=1-2r+(1+\delta/4)r^2,\quad C=1-2r+(1+\delta/8)r^2,\quad D_t=20t,\\
+ K_*=H-g/2,\quad \rho=g/10,\quad \lambda=1-g/4,\quad m_0=(1-\lambda)\rho/4 .
  \end{gathered} \tag{19.2}\label{eq:19.2}
 \]
-Write \(D_t=20t\). We distinguish the path parameter \(L\) from \(L_{\mathrm{quota}}=\lceil
-u^{-1/4}\rceil\) in \eqref{eq:E2}. Use the latter throughout \eqref{eq:E2}--\eqref{eq:E3},
-unchanged since \(\sum_x s_{xD}\le B_D\). The bound \(t\) on the number of vertices per change is
-independent of \(u\).
+Once \(u\) is fixed, use \(L_{\mathrm{quota}}=\lceil u^{-1/4}\rceil\) in
+\eqref{eq:E2}--\eqref{eq:E3}, which apply since \(\sum_x s_{xD}\le B_D\).
+The path parameter \(L\) and the bound \(t\) on vertices per change remain independent of \(u\).
 
 \emph{Construction.} Start with every short change on an oriented physical edge between free
 sites at weight \(r/d\). For each simple, free word \eqref{eq:17.2} with distinct parameters,
@@ -2869,14 +2876,13 @@ event and the same margins in \eqref{eq:E5}, including the cut estimate
 \(O_t(B_D/d)+O_t(d^{3/4})\). Recall \(B_D\le u^{30}m_0a_Dd^2\). This estimate and the initial
 change cost in \eqref{eq:E1a} are each less than \(e_Dd/5\) for small \(u\) and large \(d\).
 
-Use the interval experiment and scheduling of Appendix~\ref{app:simple} with
+For the interval experiment and scheduling of Appendix~\ref{app:simple} take, in order,
 \[
-  K_*=H-g/2,\quad \rho=g/10,\quad \lambda=1-g/4,\quad
-  m_0=(1-\lambda)\rho/4,\quad \eta=m_0u^{20}.
+  \eta=m_0u^{20},\qquad M_p=4+4\log(100/\eta),\qquad b_*>1000M_p^2/((1-\lambda)^2\eta),
 \]
-For clarity denote the proposal constant \(4+4\log(100/\eta)\) of \eqref{eq:E6} by \(M_p\), and
-use \(b_*>1000M_p^2/((1-\lambda)^2\eta)\). We have \(\lambda K_*>H-g,\ (1-\rho)K_*>C,\ M_p/L_{\rm
-quota}\to0\) as \(u\to0\). The experiment itself uses only the simple graph \(J\) and
+where \(M_p\) is the proposal constant in \eqref{eq:E6} and \(b_*\) is an integer.
+We have \(\lambda K_*>H-g,\ (1-\rho)K_*>C,\ M_p/L_{\mathrm{quota}}\to0\) as \(u\to0\).
+The experiment itself uses only the simple graph \(J\) and
 \eqref{eq:E5}, so the vacancy, marginal and joint bounds are unchanged. At a head, the chance a
 given potential sender samples some entry there is at most \(Mf/\ell\) for sample size \(f\) and
 list size \(\ell\). This suffices in the link argument for \eqref{eq:P2}.
@@ -2920,15 +2926,13 @@ has a total coloring with at most \(d+2\) colors.
 \end{proposition}
 
 \noindent\textit{Proof.}\enspace We may assume \(0<\theta\le1\). Set \(\xi=\delta=\theta/16\).
-Take \(t\) and the packing and reserve constants from Lemma~\ref{lem:words}. Choose \(u\)
-sufficiently small in terms of \(M,\theta\), put
-\[
-                  b=u^3,\quad c=u^6,\quad a=u^8 ,
-\]
-then take \(\beta\) sufficiently small for Lemmas~\ref{lem:batch}--\ref{lem:words}, and
-\(\mathcal C>10\) sufficiently large for Lemma~\ref{lem:batch} with that \(\beta\). The constants
-to be chosen for the groups can be much smaller, depending on all the preceding parameters. This
-order of choices is possible because the escape condition is needed for sets up to \(8d\) only.
+First fix the walk parameters \(L,t\), the packing parameters and \(m_0\) in \eqref{eq:19.2}.
+Choose \(u>0\) sufficiently small in terms of \(M,\theta\) and set
+\(b=u^3,\ c=u^6,\ a=u^8,\ \eta=m_0u^{20}\). With this \(\eta\) choose \(M_p\) and then \(b_*\)
+as in Lemma~\ref{lem:words}. Take \(\beta\) sufficiently small for
+Lemmas~\ref{lem:batch}--\ref{lem:words}, then \(\mathcal C>10\) sufficiently large for
+Lemma~\ref{lem:batch}. After fixing the group constants, take \(d\) sufficiently large.
+This order is possible because escape is needed only for sets of size at most \(8d\).
 
 \emph{Regularization and groups.} The power-of-two shift construction before \eqref{eq:D7}
 extends a graph to degree \(d\) without increasing multiplicity above \(M\). The ordered
@@ -3192,7 +3196,7 @@ per step, the sets still grow to cover all but the permitted holes. There are
 \(O(\epsilon^{1/2}D)\) paths for any one main color. Forbid further auxiliary visits after
 \(\lceil\epsilon^{1/4}D\rceil\) such visits to a vertex. The number of forbidden vertices, lost
 incidences at one vertex and uncovered vertices in any current matching are each
-\(O(\gamma^{-a}\epsilon^{1/4}D)\), increasing a if necessary. The same order bounds the
+\(O(\gamma^{-a}\epsilon^{1/4}D)\), increasing \(a\) if necessary. The same order bounds the
 additional uses of any reserve color by the least-used rule. All errors are therefore permitted
 by choosing \(\epsilon\) a sufficiently high fixed power of \(\gamma\), first for the cross path
 margins, then for the bipartite assertion with its polynomial tolerance. The single removal on
@@ -3213,10 +3217,11 @@ Here \(e(A,B)\) counts the copies joining \(A\) and \(B\). The second inequality
 bipartite graph when at least one shore is sufficiently large.
 
 \begin{lemma}[Decomposition and exterior coloring]\label{lem:pieces}
-Under \eqref{eq:22.1}, for \(d\) sufficiently large depending only on \(M,\nu\), the graph has a
-\(d\)-regular extension with the following decomposition and exterior coloring. Use \(q=d+2\).
-Take \(u\) sufficiently small in terms of \(M,\nu\), put \(b=u^3,\ c=u^6,\ a=u^8\). The notation
-of \eqref{eq:D2}--\eqref{eq:D4} and \eqref{eq:E0} in Appendix~\ref{app:simple} will be used.
+Fix one sufficiently small \(u=u(M,\nu)>0\) and put \(b=u^3,\ c=u^6,\ a=u^8\).
+With this choice, for all sufficiently large \(d\), every graph satisfying \eqref{eq:22.1}
+has a \(d\)-regular extension with the following decomposition and exterior coloring.
+The degree threshold then depends only on \(M,\nu\). Use \(q=d+2\) and the notation
+of \eqref{eq:D2}--\eqref{eq:D4} and \eqref{eq:E0} in Appendix~\ref{app:simple}.
 
 \begin{enumerate}
 \item Every group \(D\) has \((1/2+\nu/2)d\le n_D\le 2\mathcal C d\) vertices, with \(\mathcal
@@ -3272,8 +3277,8 @@ remaining cut constants can be chosen at least \(u^{K_0}\), for some fixed \(K_0
 on \(M,\nu\). Indeed at each of finitely many levels the palette tolerances can be fixed powers
 of the preceding constants, decreased to be at most \(a\), then the bounds on \(\omega\) require
 only fixed powers and products. As before take the paired tolerance before \(\nu_i\), the
-ordinary tolerance after it and finally \(r_i\). All choices are independent of the later batch
-parameter \(\mathcal C\).
+ordinary tolerance after it and finally \(r_i\). Thus we can fix all parameters of the first search
+once \(u\) is chosen, independently of \(\beta,\mathcal C\) and the second search.
 
 By the unsuccessful search, the remaining set \(W_1\) satisfies \eqref{eq:17.1} for its induced
 graph at \((8,\theta_1,d)\), \(\theta_1=\min(1/2,r_0/8)\). All initial ordinary groups have size
@@ -3283,7 +3288,7 @@ second inequality of \eqref{eq:22.1}, and the two orders differ by at most \(\ma
 This proves the claimed lower bound. Call all initial ordinary groups of order \(\le(1+u^{24})d\)
 ordinary targets.
 
-We specify the second search here, postponing the choice of \(\mathcal C\). Search inside \(W_1\)
+We describe the second search now and choose its parameters below. Search inside \(W_1\)
 with upper bound \(\mathcal C d\) exactly as in Section~\ref{sec:20}, using the original
 \(G\)-boundary. Fix the largest new threshold smaller than \(\theta_1/(100M)\). Thus any
 candidate during a descent must have size \(>8d\) by the gap on \(W_1\), and the cores have the
@@ -3329,15 +3334,13 @@ d^2/c\), contrary to the original gap. The same argument gives the bound \((1-\d
 before replacing \(|Y|\) by \(d\), so the estimate holds also on disjoint copies.
 
 \emph{Parameter order and exterior assignment.} Take \(\xi=\min(1/16,\theta_1/4)\) for \(K\). The
-first search fixes \(\delta,\xi\) and hence the path bound \(t\) and \eqref{eq:19.2}. Both \(t\)
-and the reciprocals of \(r,s,g,m_0\) are bounded by powers of \(1/u\). Choose a fixed integer
-\(P>K_0+30\) and in the last part of Lemma~\ref{lem:words} put
-\[
-                     \eta=m_0u^P .
-\]
-Then \(M_p=O_{M,\nu}(1+\log(1/u))\). Choose \(\beta\) next, and then \(\mathcal C\) as in
-Lemma~\ref{lem:batch}. This now fixes all parameters of the second search. Its values have no
-effect on the order of the constants just specified.
+first search fixes \(\delta,\xi\), hence \(t\) and the constants in \eqref{eq:19.2}.
+Both \(t\) and the reciprocals of \(r,s,g,m_0\) are bounded by powers of \(1/u\).
+Fix an integer \(P>K_0+30\) and set \(\eta=m_0u^P\). With this \(\eta\) choose \(M_p\)
+and then \(b_*\) as in the last part of Lemma~\ref{lem:words}. Thus
+\(M_p=O_{M,\nu}(1+\log(1/u))\). Next choose \(\beta\) sufficiently small and then \(\mathcal C\)
+sufficiently large as in Lemma~\ref{lem:batch}. Now fix the thresholds and tolerances of the
+second search. Finally take \(d\) sufficiently large for all these choices.
 
 Produce the partial seed by \eqref{eq:D6}, regularization, Lemma~\ref{lem:batch}, the balancing
 and the two averaging operations in Section~\ref{sec:20}. Use targets as above and use every
@@ -3719,7 +3722,8 @@ normalizations are for the tests individually.
 
 \begin{lemma}[Weighted blank counts]\label{lem:weighted}
 In the application of Lemma~\ref{lem:batch} in Sections~\ref{sec:20} and~\ref{sec:22}, suppose
-weighted tests on the original \(W\) are given before the construction. One can also require
+the tests on the original \(W\), including all their weights, are given before constructing the
+partial old coloring. One can also require
 \[
                   \sum_{x\in X_*}f(x)\le 10^{-3}\sum_x f(x) \tag{24.1}\label{eq:24.1}
 \]
@@ -3859,36 +3863,43 @@ errors tending to zero with \(d\) for fixed \(u\).
 
 \begin{lemma}[Spare colors]\label{lem:arrivals}
 In the preceding setting add the following requirements to the conclusions on the exterior
-coloring of Lemma~\ref{lem:pieces}.
+coloring of Lemma~\ref{lem:pieces}. Before constructing the partial old seed, fix an integer
+\(R_{\mathrm{test}}\) independent of \(d\) and polynomial bounds in \(d\) on the size of each
+test support and the number of tests containing any one site. Each test in (ii) and (iii) must
+lie in some ambient ball of radius \(R_{\mathrm{test}}\). Specify all tests in (iii), including
+their weights, before constructing the seed.
 
 (i) On a group with \(B_D<d^{1+2\epsilon_*}\), at most \(O_u(d^{0.999})\) rows are incident with
 any specified name.
 
-(ii) For each of polynomially many tests per site one may specify a set \(Y\) of at most \(d\)
-sites in \(W^+\) and a set \(C\) of names, before the packing of Lemma~\ref{lem:words} but after
-producing the partial old seed. One can require
+(ii) Within these bounds the tests may depend on the realized seed. Choose them before the
+packing of Lemma~\ref{lem:words}. Each test specifies a set \(Y\) of at most \(d\) sites in
+\(W^+\) and a set \(C\) of names. One can require
 \[
            |\{y\in Y:c_y\in C\}|\le |Y||C|/d+o_u(1)d, \tag{25.3}\label{eq:25.3}
 \]
-where \(c_y\) is the assigned name. The site tests have polynomial memberships and are contained
-in bounded-radius balls of the ambient graph. A name set may be specified by the old names on any
+where \(c_y\) is the assigned name. A name set may be specified by the old names on any
 fixed set of edges incident with one vertex of \(W\). In this last case one may instead use their
 colors \textbf{after} the exterior assignment, even after a further change of at most \(\log^3
 d\) of those edges.
 
-(iii) Give a fixed test on physical \(S\)-edges \(xz\) from \(W\) to a group, with weights
-\(f_{xz}\ge0\), summing over copies. Suppose \(f_x=\sum_z f_{xz}\) forms a weighted test for
-Lemma~\ref{lem:weighted}. Use polynomially many such tests per site, each inside a bounded-radius
-ball. After the exterior assignment, write \(h_x\) for the spare name at \(x\) in \(W\),
-including the possibility of a new name. Then we can require simultaneously
+(iii) Each test assigns weights \(f_{xz}\ge0\) to physical \(S\)-edges \(xz\) from \(W\) to a
+group. Suppose \(f_x=\sum_z f_{xz}\), summed over copies, forms a weighted test for
+Lemma~\ref{lem:weighted}. After the exterior assignment, write \(h_x\) for the spare name at
+\(x\) in \(W\), including the possibility of a new name. Then we can require simultaneously
 \[
        \sum_{xz:\ h_x\ \mathrm{present\ at}\ z\ \mathrm{on}\ S}f_{xz}
                        \le \tfrac1{10}\sum_{xz}f_{xz}. \tag{25.4}\label{eq:25.4}
 \]
-Here and in this sum the subscript \(xz\) denotes a physical edge.
+In both sums \(xz\) denotes a physical edge.
 \end{lemma}
 
-\noindent\textit{Proof.}\enspace Normalize a test of (iii) with \(f_x\le1\) and \(N=\sum f_x\ge
+\noindent\textit{Proof.}\enspace In constructing the seed use the radius convention following
+Lemma~\ref{lem:batch} with increment \(t'=\max\{t,R_{\mathrm{test}}-20\}\) and interval exponent
+\(100000+100t'\). Supply the sums \(f_x\) from (iii) to Lemma~\ref{lem:weighted} at the outset.
+Once the seed is fixed, choose the tests of (ii).
+
+Normalize a test of (iii) with \(f_x\le1\) and \(N=\sum f_x\ge
 d^{\epsilon_*}\). The graph \(K\) is the regular completion of the partial exterior coloring used
 before \eqref{eq:E1a}, and each \(x\in W\) keeps all \(d\) original edges. In particular an
 unpinned \(x\) untouched by the initial packing, outside \(X_*\), will have its incident old
@@ -3919,10 +3930,9 @@ count, weighted by the sum of the weights at the candidate's sites. Its expectat
 most \(A(2r+3D_ts)N\) by Lemma~\ref{lem:words}, with independent contributions in \([0,t]\). Thus
 the total weight touched is \(o_u(1)N\), simultaneously by the exponential bound and
 \eqref{eq:P3}. For sets of size at most \(d\) in (ii), the analogous error is \(o_u(1)d\),
-allowing additive \(d^{3/4}\) in the upper bound. When counting pins also use \eqref{eq:E1a} for
-\(P_0\) on the bounded-radius tests used in (ii). If a prescribed radius is larger than \(20+t\),
-increase all the radii and the interval exponent in Lemma~\ref{lem:batch} by the fixed extra
-amount specified there. Thus double ends cost \(o_d(d)\) sites in (ii). In (iii) the total weight
+allowing additive \(d^{3/4}\) in the upper bound. Since \(20+t'\ge R_{\mathrm{test}}\),
+\eqref{eq:E1a} bounds \(|P_0\cap Y|\) by \(O(d^{92/100})=o_d(d)\) for every admissible \(Y\),
+including those chosen using the seed. In (iii) the total weight
 in \(X_*\) is at most \(10^{-3}N\) by Lemma~\ref{lem:weighted}.
 
 \emph{Lower head counts.} In \eqref{eq:E5} require additionally, for every free \(w\) untouched
@@ -4078,14 +4088,17 @@ names add \(B_D/d+2\) from the balanced reference.\qed
 
 \section{Two releases from a pool of size about half the degree}\label{sec:26}
 
-Keep the setting of Section~\ref{sec:25}. Say that \(x\) has a primary target if \(\max_D
-a_{xD}\ge ud\), taking the maximum over targets. Fix one attaining the maximum, denoted \(D(x)\),
-with ties broken before the coloring. Use only \(x\in W\). Define
+Keep the setting of Section~\ref{sec:25}. For \(x\in W\) let \(A_x=\max_D a_{xD}\), taking
+the maximum over targets and setting \(A_x=0\) if there are none. If \(A_x\ge ud\), choose
+a primary target \(D(x)\) attaining the maximum, breaking ties before the coloring. Otherwise
+leave \(D(x)\) undefined. Put
 \[
- U=\{x\in W:\max_D a_{xD}\ge (1/2-2b)d\},\qquad
+ U=\{x\in W:A_x\ge (1/2-2b)d\},\qquad
  H_D=\{x\in W^+:s_{xD}>n_D-bd/10\}.
 \]
-The latter is the set of voters that can prevent using a name at \(D\). By \eqref{eq:25.1},
+If there are no targets, \(U=\varnothing\) and no slots, releases or parity switches are needed.
+For each target \(D\), \(H_D\) is the set of voters that can prevent using a name at \(D\).
+By \eqref{eq:25.1},
 \(H_D\subset U\), \(|H_D|\le3B_D/d\), and each site belongs to at most two \(H_D\). We use two
 slots for each \(x\in U\), both at \(D(x)\). At each \(x\in W\setminus U\) with an ordinary
 primary target of order \(<q/2\), use one slot there. Call these the anchors of the slots. If a
@@ -4101,8 +4114,10 @@ section are absolute, for \(u\) small then \(d\) large.
 
 At a voter \(x\) call the colors on its edges to its anchor its pool \(P_x\). They are distinct,
 even on parallel edges. For \(x\in U\) impose \eqref{eq:25.3} with \(Y=N_J(x)\setminus U\) and
-\(C=P_x\). These tests use only the stated contact structure. The next lemma permits some changes
-at the edges before using the pools.
+\(C=P_x\). The sets \(Y\) lie in radius-one balls, and each site belongs to at most \(d\) of
+them. The edges defining the pools are fixed before the seed, so the last assertion of
+Lemma~\ref{lem:arrivals}(ii) applies. The next lemma permits some changes at the edges before
+using the pools.
 
 \begin{lemma}[Simultaneous releases]\label{lem:releases}
 Suppose that after the exterior assignment of Lemma~\ref{lem:arrivals} we have made some changes
@@ -4429,7 +4444,7 @@ consequently \(o_u(1)\), uniformly.
 
 Impose two more sets of caps, of
 \[
-         \lfloor u^{20}a_Ed\rfloor\ \text{switches involving E},\qquad
+         \lfloor u^{20}a_Ed\rfloor\ \text{switches involving }E,\qquad
          \lfloor(\log^3 d)/2\rfloor\ \text{switches involving } y\in W .
 \]
 The total trial masses in these tests are bounded by \(100 B_E/(ud)\le100u^{28}a_Ed\) and
@@ -7785,7 +7800,7 @@ Proof of the Goldberg--Seymour conjecture on edge-colorings of multigraphs,
 
 \bibitem{CJZcorr}
 G. Chen, G. Jing and W. Zang,
-Publisher correction to \emph{Proof of the Goldberg--Seymour conjecture on edge-colorings of multigraphs},
+Publisher Correction: Proof of the Goldberg--Seymour conjecture on edge-colorings of multigraphs,
 \emph{J. Comb. Optim.} \textbf{51} (2026), no.~1, article~1.
 \doi{10.1007/s10878-025-01372-6}.
 
