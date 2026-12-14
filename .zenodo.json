@@ -1,0 +1,29 @@
+{
+  "title": "Total coloring of multigraphs at large degree and the constant-gap problem",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For finite loopless multigraphs of sufficiently large maximum degree Δ and maximum multiplicity μ, we prove Vizing’s total coloring bound χ″ ≤ Δ + μ + 1 with a threshold independent of order and multiplicity. For μ ≤ 2 we obtain χ″ ≤ Δ + 2, with equality on doubled odd cliques.</p><p>There is an absolute constant C such that χ″ ≤ max{χ′, Δ + C} for all degrees, including zero. Thus the total chromatic number equals the chromatic index whenever χ′ ≥ Δ + C, answering the constant-gap question of Chen and Hao. For each fixed positive integer M and sufficiently large Δ depending only on M, multigraphs with μ ≤ M satisfy χ″ ≤ max{Δ + 3, χ′ + 1}.</p>",
+  "language": "eng",
+  "keywords": [
+    "total coloring",
+    "multigraphs",
+    "chromatic index",
+    "edge coloring",
+    "odd sets",
+    "bounded multiplicity"
+  ]
+}
